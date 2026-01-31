@@ -1,0 +1,88 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>System Terminal</title>
+
+<style>
+body{
+  background:#000;
+  color:#00ff88;
+  font-family: monospace;
+  padding:20px;
+}
+.line{ font-size:20px; margin:6px 0; }
+.big{ font-size:30px; }
+.green{ color:#00ff88; }
+.blue{ color:#00bfff; }
+.yellow{ color:#ffd700; }
+
+.cursor::after{
+  content:"_";
+  animation: blink 1s infinite;
+}
+
+@keyframes blink{50%{opacity:0}}
+
+.scan{
+  border-left:3px solid #00ff88;
+  padding-left:12px;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="line big green">SYSTEM TERMINAL</div>
+<div class="line blue">Mode : Simulation / Demo</div>
+<div class="line">-----------------------------------</div>
+
+<div id="terminal" class="scan"></div>
+
+<script>
+const lines = [
+  "Initializing system core...",
+  "Loading kernel modules...",
+  "Checking memory blocks...",
+  "CPU status : OK",
+  "Network adapter : ONLINE",
+  "Running security scan...",
+  "Scanning system files...",
+  "Analyzing background processes...",
+  "No critical threat detected",
+  "Optimizing performance...",
+  "Finalizing scan...",
+  "Status : SYSTEM STABLE"
+];
+
+let i = 0;
+const term = document.getElementById("terminal");
+
+function typeLine(text, cb){
+  let j = 0;
+  const line = document.createElement("div");
+  line.className = "line cursor";
+  term.appendChild(line);
+
+  const typing = setInterval(()=>{
+    line.textContent = text.slice(0, j++);
+    if(j > text.length){
+      clearInterval(typing);
+      line.classList.remove("cursor");
+      if(cb) setTimeout(cb, 600);
+    }
+  }, 40);
+}
+
+function next(){
+  if(i < lines.length){
+    typeLine(lines[i++], next);
+  }
+}
+
+next();
+</script>
+
+</body>
+</html>
